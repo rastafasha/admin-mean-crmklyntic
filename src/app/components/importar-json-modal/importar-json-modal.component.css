@@ -1,0 +1,42 @@
+.modal-backdrop-custom {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(15, 23, 42, 0.6);
+  z-index: 1040;
+  backdrop-filter: blur(2px);
+}
+
+.modal-custom {
+  z-index: 1050;
+}
+
+.dropzone-box {
+  border: 2px dashed #cbd5e1;
+  border-radius: 8px;
+  padding: 16px;
+  background-color: #f8fafc;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.dropzone-box:hover {
+  border-color: #6366f1;
+  background-color: #eef2ff;
+}
+
+.json-editor {
+  font-size: 13px;
+  background-color: #1e293b;
+  color: #e2e8f0;
+  border-radius: 8px;
+  resize: vertical;
+}
+
+.json-editor:focus {
+  background-color: #1e293b;
+  color: #ffffff;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 0.2rem rgba(99, 102, 241, 0.25);
+}

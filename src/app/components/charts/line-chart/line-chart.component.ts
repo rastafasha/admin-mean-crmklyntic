@@ -9,14 +9,14 @@ import { Doctor } from 'src/app/models/doctor';
     standalone: false
 })
 export class LineChartComponent implements OnChanges {
-  @Input() projects: Doctor[] = [];
+  @Input() doctors: Doctor[] = [];
 
   public chart: Chart;
 
   ngOnChanges(changes: SimpleChanges) {
     setTimeout(()=>{
-      // console.log('LineChartComponent ngOnChanges projects:', this.projects);
-    if (changes['projects'] && this.projects && this.projects.length > 0) {
+      // console.log('LineChartComponent ngOnChanges doctors:', this.doctors);
+    if (changes['doctors'] && this.doctors && this.doctors.length > 0) {
       this.createChart();
     }
     }, 2000)
@@ -42,19 +42,19 @@ export class LineChartComponent implements OnChanges {
 
 
     // Filter projects with status true
-    const activeProjects = this.projects.filter(project => project.status === true);
+    const activeProjects = this.doctors.filter(doctor => doctor.status === true);
 
     // Group projects by name and count occurrences per month (dummy example)
     const grouped: { [key: string]: number[] } = {};
 
-    activeProjects.forEach(project => {
-      const projectName = project.nombre || 'Unknown';
+    activeProjects.forEach(doctor => {
+      const projectName = doctor.nombre || 'Unknown';
       if (!grouped[projectName]) {
         grouped[projectName] = new Array(12).fill(0);
       }
       const dataArray = grouped[projectName];
       // Use deliveryDate to get month index
-      const createdAt = project.dateAprobado ? new Date(project.dateAprobado) : null;
+      const createdAt = doctor.dateAprobado ? new Date(doctor.dateAprobado) : null;
       const monthIndex = createdAt ? createdAt.getMonth() : 0;
       dataArray[monthIndex] += 1; // Count projects per month
     });

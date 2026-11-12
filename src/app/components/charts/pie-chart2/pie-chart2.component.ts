@@ -10,10 +10,10 @@ import Chart from 'chart.js/auto';
 export class PieChart2Component implements OnChanges {
   public chart: Chart;
   isLoading:boolean = false;
-  @Input() projects: any[];
+  @Input() doctors: any[];
 
   ngOnChanges(changes: SimpleChanges) {
-    if (changes['projects'] && this.projects) {
+    if (changes['doctors'] && this.doctors) {
       this.updateChart();
     }
   }
@@ -21,8 +21,8 @@ export class PieChart2Component implements OnChanges {
   
 
   updateChart() {
-    const paidCount = this.projects.filter(p => p.notificado === true).length;
-    const debtCount = this.projects.filter(p => p.notificado === false).length;
+    const paidCount = this.doctors.filter(p => p.notificado === true).length;
+    const debtCount = this.doctors.filter(p => p.notificado === false).length;
     const data = {
       labels: ['Con Presentación', 'Sin Presentación'],
       datasets: [

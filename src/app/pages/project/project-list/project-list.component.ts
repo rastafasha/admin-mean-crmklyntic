@@ -25,7 +25,7 @@ export class ProjectListComponent implements OnInit {
   selectedtipoClinica: string = '';
 
   title: string = 'Proyectos';
-  doctors: Doctor[];
+  doctors: Doctor[] = [];
   query: string = '';
   p: number = 1;
   count: number = 6;
@@ -34,6 +34,9 @@ export class ProjectListComponent implements OnInit {
   selectedProject: Doctor;
   usuario: any;
   usuario_id: any;
+
+  mostrarModalJson: boolean = false;
+  totalDoctors: number = 0;
 
   constructor(
     private projectService: DoctorService,
@@ -65,17 +68,26 @@ export class ProjectListComponent implements OnInit {
       this.getProjectsByUser(this.usuario.uid);
 
     } else {
-      this.getProjects();
+      this.getDoctors();
     }
 
   }
-
-  getProjects() {
+  
+  getDoctors(pagina: number = 1) {
     this.loading = true;
-    this.projectService.getProjects().subscribe((resp: any) => {
-      this.doctors = resp;
-      this.loading = false;
-    })
+    this.p = pagina; // 👈 Actualizamos la página actual seleccionada en el paginador
+
+    this.projectService.getProjects(this.p, this.count).subscribe({
+      next: (resp: any) => {
+        this.doctors = resp.doctors || [];
+        this.totalDoctors = resp.total || 0; // 👈 Guardamos el total real para NgxPagination
+        this.loading = false;
+      },
+      error: (err) => {
+        console.error('Error cargando doctores:', err);
+        this.loading = false;
+      }
+    });
   }
 
   getProjectsByUser(id: string) {
@@ -111,14 +123,14 @@ export class ProjectListComponent implements OnInit {
     }).then((result) => {
       if (result.isConfirmed) {
         this.projectService.deleteDoctor(project._id).subscribe((resp: any) => {
-          this.getProjects();
+          this.getDoctors();
         })
         Swal.fire(
           'Borrado!',
           'El Archivo fue borrado.',
           'success'
         )
-        this.ngOnInit();
+        this.getDoctors();
       }
     });
 
@@ -132,7 +144,7 @@ export class ProjectListComponent implements OnInit {
         this.loading = true;
         return this.projectService.getProjectsByCategory(this.selectedType, this.selectedEstado)
           .subscribe((resp: any) => {
-            this.doctors = resp;
+            this.doctors = resp.doctors || [];
             this.projectService.emitFilteredDoctors(resp);
             this.loading = false;
           });

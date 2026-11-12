@@ -19,6 +19,7 @@ import { SharedModule } from '../shared/shared.module';
 import { ClientitemComponent } from './clientitem/clientitem.component';
 import { BarChartComponent } from './charts/bar-chart/bar-chart.component';
 import { RecursoItemComponent } from './recurso-item/recurso-item.component';
+import { ImportarJsonModalComponent } from './importar-json-modal/importar-json-modal.component';
 
 @NgModule({ declarations: [
         UsuariosRecientesComponent,
@@ -30,7 +31,8 @@ import { RecursoItemComponent } from './recurso-item/recurso-item.component';
         ProjecttypeeditComponent,
         ClientitemComponent,
         BarChartComponent,
-        RecursoItemComponent
+        RecursoItemComponent,
+        ImportarJsonModalComponent
     ],
     exports: [
         UsuariosRecientesComponent,
@@ -42,7 +44,8 @@ import { RecursoItemComponent } from './recurso-item/recurso-item.component';
         ProjecttypeeditComponent,
         ClientitemComponent,
         BarChartComponent,
-        RecursoItemComponent
+        RecursoItemComponent,
+        ImportarJsonModalComponent
     ], imports: [
         CommonModule,
         RouterModule,

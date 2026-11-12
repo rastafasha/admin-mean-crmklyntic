@@ -1,0 +1,84 @@
+<div class="modal-backdrop-custom" (click)="onCerrar.emit()"></div>
+
+<div class="modal d-block modal-custom" tabindex="-1" role="dialog">
+  <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+    <div class="modal-content shadow-lg border-0">
+      
+      <!-- Cabecera con el color corporativo de Klyntic -->
+      <div class="modal-header text-white" style="background-color: #6366f1;">
+        <h5 class="modal-title mb-0">Importar Médicos desde JSON (Instagram)</h5>
+        <button type="button" class="btn text-white p-0 border-0" style="font-size: 1.5rem; line-height: 1;" (click)="onCerrar.emit()">
+          &times;
+        </button>
+      </div>
+
+      <!-- Cuerpo -->
+      <div class="modal-body p-4">
+        
+        <!-- Zona de carga de archivo -->
+        <div class="mb-3 dropzone-box">
+          <label class="form-label font-weight-bold fw-bold d-block mb-2">
+            1. Selecciona el archivo .json desde tu equipo
+          </label>
+          <input 
+            type="file" 
+            class="form-control" 
+            accept=".json" 
+            (change)="onArchivoSeleccionado($event)">
+        </div>
+
+        <!-- Editor JSON directo -->
+        <div class="mb-3">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <label class="form-label font-weight-bold fw-bold mb-0">
+              2. O pega/edita el contenido JSON aquí
+            </label>
+            <div>
+              <span *ngIf="totalDetectados > 0" class="badge bg-success text-white mr-2 me-2">
+                {{ totalDetectados }} médicos detectados
+              </span>
+              <button type="button" class="btn btn-sm btn-outline-secondary" (click)="cargarPlantillaEjemplo(); validarVistaPrevia()">
+                Cargar ejemplo
+              </button>
+            </div>
+          </div>
+          
+          <textarea 
+            class="form-control json-editor" 
+            rows="8" 
+            [(ngModel)]="jsonTexto"
+            (ngModelChange)="validarVistaPrevia()"
+            placeholder='[{"nombre": "Carlos", "apellido": "Méndez", "email": "drcarlos@gmail.com", "rrss": "@drcarlos", "ubicacion": "Caracas"}]'>
+          </textarea>
+        </div>
+
+        <!-- Alertas -->
+        <div *ngIf="mensajeError" class="alert alert-danger py-2 mb-0">
+          {{ mensajeError }}
+        </div>
+
+        <div *ngIf="resultadoImportacion" class="alert alert-success py-2 mb-0">
+          <strong>¡Importación completada!</strong> {{ resultadoImportacion.msg }}
+        </div>
+
+      </div>
+
+      <!-- Pie -->
+      <div class="modal-footer bg-light">
+        <button type="button" class="btn btn-secondary" (click)="onCerrar.emit()" [disabled]="cargando">
+          Cerrar
+        </button>
+        <button 
+          type="button" 
+          class="btn text-white" 
+          style="background-color: #6366f1;"
+          (click)="procesarYSubir()" 
+          [disabled]="cargando || !jsonTexto">
+          <span *ngIf="cargando" class="spinner-border spinner-border-sm mr-1 me-1"></span>
+          {{ cargando ? 'Guardando en CRM...' : 'Importar Prospectos' }}
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>

@@ -46,12 +46,25 @@ export class DoctorService {
     }
   }
 
-  getProjects() {
-    const url = `${baseUrl}/doctors/`;
+  getProjects(page: number = 1, limit: number = 6) {
+    const url = `${baseUrl}/doctors?page=${page}&limit=${limit}`;
+    return this.http.get<any>(url, this.headers).pipe(
+      map((resp: { ok: boolean, doctors: Doctor[], total: number }) => {
+        if (resp.doctors) {
+          resp.doctors = resp.doctors.map(doc => Object.assign(new Doctor(), doc));
+        }
+        return resp; // Ahora devolvemos el objeto completo { ok, doctors, total }
+      })
+    );
+  }
+  
+  getProjectsGraphics() {
+     const url = `${baseUrl}/doctors/graphics`;
     return this.http.get<any>(url, this.headers)
       .pipe(
         map((resp: { ok: boolean, doctors: Doctor[] }) => resp.doctors)
       )
+
   }
 
  getProjectsByCategory(categoryName: string, estado?: string) {

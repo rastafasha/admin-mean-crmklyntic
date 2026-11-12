@@ -26,6 +26,14 @@ export class ProspectoService {
   private prefix = '/prospectos';
 
   constructor(private http: HttpClient) { }
+  
+  get headers() {
+    return {
+      headers: {
+        'x-token': localStorage.getItem('token') || '' // Ajusta si usas Authorization: Bearer
+      }
+    };
+  }
 
   /**
    * 1. LISTAR PROSPECTOS: Obtiene los médicos con soporte para filtros opcionales (selects del CRM)
@@ -74,5 +82,10 @@ export class ProspectoService {
    */
   enviarCampañaMasiva(): Observable<ProspectoResponse> {
     return this.http.post<ProspectoResponse>(`${base_url}${this.prefix}/enviar-masivo`, {});
+  }
+
+  importarProspectosJson(prospectos: any[]) {
+    const url = `${base_url}/prospectos/importar`; // Ajusta al nombre exacto de tu ruta
+    return this.http.post(url, { prospectos }, this.headers);
   }
 }

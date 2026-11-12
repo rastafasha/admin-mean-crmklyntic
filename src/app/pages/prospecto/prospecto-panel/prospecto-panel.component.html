@@ -143,14 +143,14 @@
             </td>
             <!-- Nombre y Teléfono -->
             <td class="py-3 ">
-              <div class="d-flex align-items-center">
-                <img [src]="doctor.imagenUrl" class="rounded-circle mr-3 border"
+              <div class="d-flex align-items-center gap-3">
+                  <img [src]="(doctor?.img||'') | imagenPipe:'doctors'" class="rounded-circle mr-3 border"
                   style="width: 45px; height: 45px; object-fit: cover;">
                 <div>
                   <h6 class="m-0 font-weight-bold text-dark">
                     Dr(a). {{doctor.nombre || ''}} {{doctor.apellido || doctor.name || 'Especialista'}}
                   </h6>
-                  <small class="text-muted">{{doctor.phone || 'Sin Teléfono'}}</small>
+                  <small class="text-success">{{doctor.phone || 'Sin Teléfono'}}</small>
                 </div>
               </div>
             </td>
