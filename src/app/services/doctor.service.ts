@@ -185,4 +185,14 @@ export class DoctorService {
   // Le mandamos los IDs específicos seleccionados con el check al backend
   return this.http.post(`${baseUrl}${this.prefix}/enviar-masivo`, { ids });
 }
+
+// Consultar si WhatsApp está conectado o esperando QR
+  getEstadoWhatsApp() {
+    return this.http.get(`${baseUrl}/prospectos/whatsapp/estado`);
+  }
+
+  // Disparar el lote de hasta 18 mensajes en segundo plano
+  iniciarCampanaWhatsApp(limite: number = 18) {
+    return this.http.post(`${baseUrl}/prospectos/whatsapp/iniciar`, { limite });
+  }
 }

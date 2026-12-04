@@ -12,6 +12,12 @@
         [disabled]="cargando">
         🚀 Disparar Lote Diario (Max 200)
       </button>
+      <button type="button" class="btn btn-success ms-2" (click)="ejecutarCampanaWhatsApp()">
+        💬 Campaña WhatsApp (Max 18)
+        <span class="badge bg-light text-dark ms-1">
+          {{ whatsappEstado === 'CONECTADO' ? '🟢 Online' : '🔴 Sin QR' }}
+        </span>
+      </button>
     </div>
   </div>
 
@@ -51,8 +57,10 @@
           <option value="PENDIENTE">Pendiente</option>
           <option value="INTERESADO_ESPERA_DATOS">Interesado Espera Datos</option>
           <option value="CORREO_ENVIADO">Correo Enviado</option>
+          <option value="WHATSAPP_ENVIADO">WhatsApp Enviado</option>
           <option value="RECHAZADO">Rechazado</option>
           <option value="APROBADO">Aprobado</option>
+
         </select>
 
         <!-- Botones de Acción de la barra -->
@@ -110,6 +118,7 @@
             <th class="py-3">Especialidad</th>
             <th class="py-3">Canal / Contacto</th>
             <th class="py-3">Estado Correo</th>
+            <th class="py-3">Estado WhatsApp</th>
             <th class="py-3 pr-4 text-center">Acción</th>
           </tr>
         </thead>
@@ -128,8 +137,8 @@
             <td class="text-center pl-4 align-middle" style="width: 50px;">
 
               <!-- 👁️ SI TIENE CORREO Y NO SE LE HA ENVIADO: Muestra el Checkbox listo para marcar -->
-              <input *ngIf="doctor.email_contacto && doctor.email_contacto.trim() !== '' && !doctor.correo_enviado" type="checkbox"
-                class="form-check-input" style="cursor: pointer; transform: scale(1.2);"
+              <input *ngIf="doctor.email_contacto && doctor.email_contacto.trim() !== '' && !doctor.correo_enviado"
+                type="checkbox" class="form-check-input" style="cursor: pointer; transform: scale(1.2);"
                 [(ngModel)]="doctor.seleccionado">
 
               <!-- ✅ SI YA SE LE ENVIÓ: Mostramos un pequeño check verde estático en lugar de la casilla -->
@@ -144,12 +153,14 @@
             <!-- Nombre y Teléfono -->
             <td class="py-3 ">
               <div class="d-flex align-items-center gap-3">
-                  <img [src]="(doctor?.img||'') | imagenPipe:'doctors'" class="rounded-circle mr-3 border"
+                <img [src]="(doctor?.img||'') | imagenPipe:'doctors'" class="rounded-circle mr-3 border"
                   style="width: 45px; height: 45px; object-fit: cover;">
                 <div>
-                  <h6 class="m-0 font-weight-bold text-dark">
-                    Dr(a). {{doctor.nombre || ''}} {{doctor.apellido || doctor.name || 'Especialista'}}
+                  <h6>
+                    Dr(a). {{ (doctor.nombre || doctor.apellido) ? ((doctor.nombre || '') + ' ' + (doctor.apellido ||
+                    '')).trim() : (doctor.name || 'Especialista') }}
                   </h6>
+
                   <small class="text-success">{{doctor.phone || 'Sin Teléfono'}}</small>
                 </div>
               </div>
@@ -173,7 +184,8 @@
 
             <!-- Email e Instagram -->
             <td>
-              <div *ngIf="doctor.email_contacto" class="text-dark small font-weight-medium mb-1">✉️ {{doctor.email_contacto}}</div>
+              <div *ngIf="doctor.email_contacto" class="text-dark small font-weight-medium mb-1">✉️
+                {{doctor.email_contacto}}</div>
               <div *ngIf="doctor.rrss" class="text-primary small font-weight-bold">
                 <!-- 📸 <a href="https://instagram.com/{{doctor.name || 'klyntic'}}" target="_blank">@{{doctor.name || 'Instagram'}}</a> -->
               </div>
@@ -191,6 +203,19 @@
               </span>
               <span *ngIf="!doctor.email_contacto" class="badge badge-secondary px-2 py-1 text-uppercase">
                 🚫 Solo Redes
+              </span>
+            </td>
+            <td>
+              <span *ngIf="doctor.whatsapp_enviado" class="badge badge-success px-2 py-1 text-uppercase">
+                ✅ Enviado
+              </span>
+              <span *ngIf="!doctor.whatsapp_enviado && doctor.phone"
+                class="badge badge-warning px-2 py-1 text-uppercase">
+                ⏳ Pendiente
+              </span>
+              <span *ngIf="!doctor.whatsapp_enviado && !doctor.phone"
+                class="badge badge-secondary px-2 py-1 text-uppercase">
+                🚫 Sin Teléfono
               </span>
             </td>
 

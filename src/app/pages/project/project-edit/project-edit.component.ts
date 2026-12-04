@@ -116,6 +116,8 @@ export class ProjectEditComponent implements OnInit, OnChanges {
         canal_origen: project.canal_origen,
         correo_enviado: project.correo_enviado,
         correo_sendit: project.correo_sendit,
+        whatsapp_enviado: project.whatsapp_enviado,
+        fecha_whatsapp: project.fecha_whatsapp,
       });
       this.projectSeleccionado = project;
       this.title = 'Editando Proyecto';
@@ -181,6 +183,8 @@ export class ProjectEditComponent implements OnInit, OnChanges {
       hasVisited: [false],
       notificado: [false],
       hasLaboratory: [false],
+      whatsapp_enviado: [false],
+      fecha_whatsapp: [''],
       partners: this.fb.array([],),
       // img: [''],
       id: [''],
@@ -219,6 +223,8 @@ export class ProjectEditComponent implements OnInit, OnChanges {
       email: null,
       canal_origen: null,
       correo_enviado: null,
+      whatsapp_enviado: false,
+      fecha_whatsapp:null,
       img: null,
     });
     // Emit event to parent to reset the projectSeleccionado variable

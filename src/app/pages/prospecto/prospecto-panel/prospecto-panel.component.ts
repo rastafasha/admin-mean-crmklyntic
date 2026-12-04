@@ -36,6 +36,7 @@ public totalRegistros: number = 0;
   public selectedEstado: string = '';
 
   public seleccionarTodosMasteer: boolean = false;
+  public whatsappEstado: string = 'DESCONECTADO';
 
   constructor(
     private categoriaService: SpecialityService,
@@ -46,6 +47,7 @@ public totalRegistros: number = 0;
   ngOnInit(): void {
     this.cargarDatosCRM();
     this.getCategories();
+    this.verificarEstadoWA();
   }
 
   getCategories() {
@@ -53,6 +55,46 @@ public totalRegistros: number = 0;
       this.specialities = resp;
     })
 
+  }
+
+  verificarEstadoWA(): void {
+    this.projectService.getEstadoWhatsApp().subscribe({
+      next: (resp: any) => this.whatsappEstado = resp.estadoWA || 'DESCONECTADO',
+      error: () => this.whatsappEstado = 'DESCONECTADO'
+    });
+  }
+
+  ejecutarCampanaWhatsApp(): void {
+    if (this.whatsappEstado !== 'CONECTADO') {
+      Swal.fire(
+        'WhatsApp Desconectado',
+        `Estado actual: ${this.whatsappEstado}. Revisa la terminal de tu servidor Node.js para escanear el código QR con tu WhatsApp Business.`,
+        'warning'
+      );
+      this.verificarEstadoWA();
+      return;
+    }
+
+    Swal.fire({
+      title: '¿Iniciar campaña por WhatsApp?',
+      text: 'Se enviarán hasta 18 mensajes personalizados por especialidad con pausas de 2 a 3 minutos en segundo plano.',
+      icon: 'question',
+      showCancelButton: true,
+      confirmButtonColor: '#25D366',
+      confirmButtonText: 'Sí, iniciar lote (Máx 18) 💬',
+      cancelButtonText: 'Cancelar'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.projectService.iniciarCampanaWhatsApp(18).subscribe({
+          next: (resp: any) => {
+            Swal.fire('Campaña en marcha', resp.msg, 'success');
+          },
+          error: (err) => {
+            Swal.fire('Atención', err.error?.msg || 'No se pudo iniciar la campaña de WhatsApp.', 'error');
+          }
+        });
+      }
+    });
   }
 
 
@@ -143,7 +185,7 @@ toggleSeleccionarTodos(): void {
    */
   ejecutarMasiveCampaing(): void {
     // Filtramos del array filtrado de la pantalla cuáles tienen el check activo
-  const doctoresSeleccionados = this.doctoresFiltrados.filter(d => (d as any).seleccionado);
+  const doctoresSeleccionados = this.doctors.filter(d => (d as any).seleccionado);
   
   if (doctoresSeleccionados.length === 0) {
     Swal.fire('Atención', 'Por favor, selecciona al menos un médico con la casilla de verificación para iniciar el envío.', 'info');

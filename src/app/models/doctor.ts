@@ -35,15 +35,19 @@ export class Doctor {
     propuesta?: string;
     negociacion?: string;
     dateVisita?: Date;
+    
     dateAprobado?: Date;
     partners?: User;
     
     // Pipeline de estados sincronizados con el CRM Node.js
     statusapp?: 'TEST' | 'SUSCRITO' | 'PENDIENTE' | 'COLABORADOR';
-    estado_seguimiento?: 'PENDIENTE' | 'INTERESADO_ESPERA_DATOS' | 'CORREO_ENVIADO' | 'RECHAZADO' | 'APROBADO';
+    estado_seguimiento?: 'PENDIENTE' | 'INTERESADO_ESPERA_DATOS' | 'CORREO_ENVIADO' | 'RECHAZADO' | 'APROBADO' |'WHATSAPP_ENVIADO';
     
     email_contacto?: string;
     canal_origen?: string;
+
+    whatsapp_enviado?: string;
+    fecha_whatsapp?: Date;
     
     // 💡 SINCRO BACKEND: Cambiado formalmente a 'boolean' para el control estricto de Mailjet
     correo_enviado?: string; 
